@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS users (
   last_name VARCHAR(100) NOT NULL,
   email VARCHAR(255) NOT NULL UNIQUE,
   password TEXT NOT NULL,
-  role VARCHAR(10) NOT NULL DEFAULT 'user' CHECK (role IN ('user' || 'member' || 'admin')),
+  role VARCHAR(10) NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'member', 'admin')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 

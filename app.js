@@ -3,7 +3,7 @@ import session from "express-session";
 import pgSession from "connect-pg-simple";
 import { indexRouter } from "./routes/indexRouter.js";
 import "./config/passport.js";
-import { pool } from "./config/database.js";
+import { pool } from "./config/db/pool.js";
 import path from "node:path";
 import passport from "passport";
 

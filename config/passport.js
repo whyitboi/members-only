@@ -1,6 +1,6 @@
 import passport from "passport";
 import LocalStrategy from "passport-local";
-import { pool } from "./database.js";
+import { pool } from "./db/pool.js";
 import bcrypt from "bcryptjs";
 
 passport.use(

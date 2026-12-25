@@ -1,5 +1,5 @@
 import { validationResult, matchedData, body } from "express-validator";
-import { pool } from "../config/database.js";
+import { pool } from "../config/db/pool.js";
 import passport from "passport";
 import { genPassword } from "../lib/passwordUtils.js";
 
