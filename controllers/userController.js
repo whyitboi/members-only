@@ -1,5 +1,4 @@
 import { validationResult, matchedData, body } from "express-validator";
-import { pool } from "../config/db/pool.js";
 import { genPassword } from "../lib/passwordUtils.js";
 import * as userQuery from "../config/db/queries/users.js";
 
@@ -23,8 +22,8 @@ const validateUser = [
     .bail()
     .toLowerCase()
     .custom(async (value) => {
-      const { rows } = await userQuery.getUserByEmail(value);
-      if (rows.length > 0) {
+      const user = await userQuery.getUserByEmail(value);
+      if (user) {
         throw new Error("User with this email already exists");
       }
     }),
@@ -35,7 +34,7 @@ const validateUser = [
     .withMessage(
       "Password needs at least 8 characters, with an uppercase letter, lowercaser letter, a number and a symbol",
     ),
-  body("confrim_password").custom((value, { req }) => {
+  body("confirm_password").custom((value, { req }) => {
     if (value !== req.body.password) {
       throw new Error("Passwords do not match");
     }
@@ -75,6 +74,11 @@ export const postSignUp = [
       if (error.code === "23505") {
         return res.status(409).render("sign-up", {
           title: page.text,
+          formData: {
+            first_name: req.body.first_name,
+            last_name: req.body.last_name,
+            email: req.body.email,
+          },
           errors: [{ msg: "User with this email already exists" }],
         });
       }

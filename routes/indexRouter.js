@@ -8,7 +8,7 @@ export const indexRouter = Router();
 
 indexRouter.post("/login", indexController.postLogin);
 
-indexRouter.post("/register", indexController.postRegister);
+// indexRouter.post("/sign-up", indexController.postRegister);
 
 /**
  * -------------- GET ROUTES ----------------
@@ -20,7 +20,7 @@ indexRouter.get("/", indexController.getHome);
 indexRouter.get("/login", indexController.getLogin);
 
 // When you visit http://localhost:3000/register, you will see "Register Page"
-indexRouter.get("/register", indexController.getRegister);
+// indexRouter.get("/sign-up", indexController.getS);
 
 /**
  * Lookup how to authenticate users on routes with Local Strategy

@@ -6,25 +6,16 @@
     <title><%= title%> Page</title>
   </head>
   <body>
-     <%- include('partials/errors') %>
-      <% if(locals.messages?.length ){ %>
-        <p role="alert"><%= messages.at(-1) %></p>
-      <% }%>
+    <%- include('partials/errors') %>
+    <% if(locals.messages?.length ){ %>
+    <p role="alert"><%= messages.at(-1) %></p>
+    <% }%>
     <h1>Login Page</h1>
     <form method="POST" action="/login">
-      <label
-        >Username:
-        <input
-          type="text"
-          name="username"
-          id="username"
-      /></label>
+      <label>Email: <input type="text" name="email" id="email" /></label>
       <br /><br />
       <label
-        >Password:<input
-          type="password"
-          name="password"
-          id="password"
+        >Password:<input type="password" name="password" id="password"
       /></label>
       <br /><br />
       <button type="submit">Submit</button>
