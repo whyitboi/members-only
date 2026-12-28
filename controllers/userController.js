@@ -8,14 +8,14 @@ const validateUser = [
     .trim()
     .notEmpty()
     .withMessage("First name cannot be blank")
-    .isLength({ min: 3, max: 20 })
-    .withMessage("First name must be 3-20 characters"),
+    .isLength({ min: 2, max: 100 })
+    .withMessage("First name must be 2-100 characters"),
   body("last_name")
     .trim()
     .notEmpty()
     .withMessage("Last name cannot be blank")
-    .isLength({ min: 3, max: 20 })
-    .withMessage("Last name must be 3-20 characters"),
+    .isLength({ min: 2, max: 100 })
+    .withMessage("Last name must be 2-100 characters"),
   body("email")
     .trim()
     .isEmail()
@@ -23,10 +23,7 @@ const validateUser = [
     .bail()
     .toLowerCase()
     .custom(async (value) => {
-      const { rows } = await pool.query(
-        `SELECT id FROM users WHERE email = $1`,
-        [value],
-      );
+      const { rows } = await userQuery.getUserByEmail(value);
       if (rows.length > 0) {
         throw new Error("User with this email already exists");
       }
@@ -48,7 +45,6 @@ const validateUser = [
 
 export const getSignUp = (req, res) => {
   const page = req.app.locals.links.find((link) => link.text === "Sign-up");
-
   res.render("sign-up", { title: page.text });
 };
 
@@ -59,7 +55,7 @@ export const postSignUp = [
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.status(400).render("register", {
+      return res.status(400).render("sign-up", {
         title: page.text,
         formData: {
           first_name: req.body.first_name,
