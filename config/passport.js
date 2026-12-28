@@ -4,11 +4,11 @@ import { pool } from "./db/pool.js";
 import bcrypt from "bcryptjs";
 
 passport.use(
-  new LocalStrategy(async (username, password, done) => {
+  new LocalStrategy(async (email, password, done) => {
     try {
       const { rows } = await pool.query(
-        "SELECT * FROM users WHERE username = $1",
-        [username],
+        "SELECT * FROM users WHERE email = $1",
+        [email],
       );
       const user = rows[0];
       if (!user) {

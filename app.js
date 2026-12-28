@@ -36,7 +36,7 @@ app.use(
 app.locals.links = [
   { text: "Home", href: "/" },
   { text: "Login", href: "/login" },
-  { text: "Register", href: "/register" },
+  { text: "Sign-Up", href: "/sign-up" },
 ];
 
 /**
