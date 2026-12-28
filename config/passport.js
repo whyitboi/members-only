@@ -1,15 +1,12 @@
 import passport from "passport";
 import LocalStrategy from "passport-local";
-import { pool } from "./db/pool.js";
+import * as userQuery from "./db/queries/users.js"
 import bcrypt from "bcryptjs";
 
 passport.use(
-  new LocalStrategy(async (email, password, done) => {
+  new LocalStrategy( {usernameField: "email"} async (email, password, done) => {
     try {
-      const { rows } = await pool.query(
-        "SELECT * FROM users WHERE email = $1",
-        [email],
-      );
+      const { rows } = await userQuery.getUserByEmail(email.trim().toLowerCase())
       const user = rows[0];
       if (!user) {
         return done(null, false, { message: "Invalid user" });
