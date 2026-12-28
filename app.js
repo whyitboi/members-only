@@ -2,6 +2,7 @@ import express from "express";
 import session from "express-session";
 import pgSession from "connect-pg-simple";
 import { indexRouter } from "./routes/indexRouter.js";
+import { userRouter } from "./routes/userRouter.js";
 import "./config/passport.js";
 import { pool } from "./config/db/pool.js";
 import path from "node:path";
@@ -15,7 +16,9 @@ const sessionStore = pgSession(session);
 
 // Create the Express application
 const app = express();
+const PORT = process.env.PORT ?? 3000;
 
+//Set up views
 app.set("views", path.join(import.meta.dirname, "views"));
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
@@ -56,11 +59,14 @@ app.use((req, res, next) => {
  */
 
 // Imports all of the routes from ./routes/index.js
-app.use(indexRouter);
+app.use("/", indexRouter);
+app.use("/user", userRouter);
 
 /**
  * -------------- SERVER ----------------
  */
 
 // Server listens on http://localhost:3000
-app.listen(3000);
+app.listen(PORT, () => {
+  console.log(`Server started at port ${PORT}`);
+});

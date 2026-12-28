@@ -34,3 +34,8 @@ export const getLogout = (req, res) => {
     res.redirect("/");
   });
 };
+
+export const getSignUp = (req, res) => {
+  const page = req.app.locals.links.find((link) => link.text === "Sign-Up");
+  res.render("sign-up", { title: page.text });
+};
