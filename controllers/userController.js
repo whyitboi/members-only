@@ -50,7 +50,9 @@ export const getSignUp = (req, res) => {
 export const postSignUp = [
   validateUser,
   async (req, res) => {
-    const page = req.app.locals.links.find((link) => link.href === "/sign-up");
+    const page = req.app.locals.links.find(
+      (link) => link.href === "/user/sign-up",
+    );
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
