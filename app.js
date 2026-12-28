@@ -3,6 +3,7 @@ import session from "express-session";
 import pgSession from "connect-pg-simple";
 import { indexRouter } from "./routes/indexRouter.js";
 import { userRouter } from "./routes/userRouter.js";
+import { messageRouter } from "./routes/messageRouter.js";
 import "./config/passport.js";
 import { pool } from "./config/db/pool.js";
 import path from "node:path";
@@ -40,6 +41,7 @@ app.locals.links = [
   { text: "Home", href: "/" },
   { text: "Login", href: "/login" },
   { text: "Sign-Up", href: "/user/sign-up" },
+  { text: "Message", href: "/message" },
 ];
 
 /**
@@ -61,6 +63,7 @@ app.use((req, res, next) => {
 // Imports all of the routes from ./routes/index.js
 app.use("/", indexRouter);
 app.use("/user", userRouter);
+app.use("/message", messageRouter);
 
 /**
  * -------------- SERVER ----------------

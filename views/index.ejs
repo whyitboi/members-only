@@ -10,9 +10,40 @@
     <% if(locals.user){ %>
     <p>
       Welcome
-      <%= locals.user.username %>
+      <%= locals.user.first_name %>
+    </p>
+    <p>
+      <a href="/message/new">Create new message</a>
+    </p>
+    <p>
       <a href="/logout">logout</a>
     </p>
+    <% messages.forEach((message)=>{ %>
+    <article>
+      <h2><%= message.title %></h2>
+      <p><%= message.text %></p>
+
+      <% if(isMember){ %>
+      <p>
+        By
+        <%= message.author_first_name %>
+        <%= message.author_last_name %>
+        on
+        <time datetime="<%= message.created_at.toISOString() %>"
+          ><%= message.created_at.toLocaleString() %></time
+        >
+      </p>
+      <% }else{ %>
+      <p>Posted by member</p>
+      <% }%>
+
+      <% if(isAdmin){ %>
+      <form method="post" action="/message/<%= message.id %>/delete">
+        <button type="button">Delete</button>
+      </form>
+      <%} %>
+    </article>
+    <%})%>
 
     <%  } else { %>
     <p>Please <a href="user/sign-up">Sign up</a></p>
