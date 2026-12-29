@@ -1,3 +1,4 @@
+/*Tokens*/
 :root {
   --page: #fafaf7;
   --card: #ffffff;
@@ -22,12 +23,22 @@
   background: var(--page);
 }
 
+/*Reset*/
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+/*Base*/
+/* Header, main and footer stack down the page; the footer stays at the bottom */
 body {
   display: flex;
   flex-direction: column;
@@ -41,12 +52,6 @@ main,
 footer {
   width: min(100% - 2rem, var(--content));
   margin-inline: auto;
-}
-
-h1,
-h2,
-p {
-  margin: 0;
 }
 
 h1 {
@@ -73,7 +78,7 @@ a:hover {
   outline-offset: 3px;
 }
 
-/*Header*/
+/*Header and nav*/
 header {
   display: flex;
   flex-wrap: wrap;
@@ -84,7 +89,7 @@ header {
   border-bottom: 1px solid var(--border);
 }
 
-/* The site name */
+/* The site name, if the header has one */
 header > a {
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -96,9 +101,13 @@ header > a:hover {
   color: var(--accent);
 }
 
-nav {
+/* The links are a list, but they read as one row with no bullets */
+nav ul {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.25rem;
+  padding: 0;
+  list-style: none;
 }
 
 nav a {
@@ -118,7 +127,7 @@ main {
   padding-block: 2.5rem 3rem;
 }
 
-/*Home page: greeting and links*/
+/* The greeting and the sign-up prompt */
 main > p {
   color: var(--muted);
 }
@@ -127,38 +136,9 @@ main > p + p {
   margin-top: 0.5rem;
 }
 
-/* The space between the top links and the first message */
+/* The space between the top of the page and the first message */
 main > p:last-of-type {
   margin-bottom: 2.5rem;
-}
-
-/*Buttons*/
-button,
-a[href="/message/new"] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0.5rem 1.25rem;
-  font: inherit;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  color: #ffffff;
-  background: var(--accent);
-  border: 1.5px solid var(--accent);
-  border-radius: var(--radius);
-  cursor: pointer;
-  transition:
-    background-color var(--speed) ease,
-    border-color var(--speed) ease;
-}
-
-button:hover,
-a[href="/message/new"]:hover {
-  color: #ffffff;
-  background: var(--accent-dark);
-  border-color: var(--accent-dark);
 }
 
 /*Messages*/
@@ -188,28 +168,27 @@ article > p + p {
   color: var(--muted);
 }
 
-/* Admin delete: small, outlined in red, never confused with the main action */
 article form {
   margin-top: 0.75rem;
 }
 
-article button {
-  min-height: 2.25rem;
-  padding: 0.25rem 0.875rem;
-  font-size: 0.875rem;
-  color: var(--danger);
-  background: transparent;
-  border-color: var(--danger);
-}
-
-article button:hover {
+/*Alerts*/
+/* Validation errors and the login message */
+ul[role="alert"],
+p[role="alert"] {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  list-style: none;
+  font-weight: 600;
   color: var(--danger-dark);
   background: var(--danger-highlight);
-  border-color: var(--danger-dark);
+  border: 1px solid var(--danger);
+  border-left-width: 4px;
+  border-radius: var(--radius);
 }
 
-article button:focus-visible {
-  outline-color: var(--danger);
+ul[role="alert"] li + li {
+  margin-top: 0.25rem;
 }
 
 /*Forms*/
@@ -265,26 +244,58 @@ textarea:focus-visible {
   border-color: var(--accent);
 }
 
+/*Buttons*/
+/* Submit buttons, and the "Create new message" link on the home page */
+button,
+a[href="/message/new"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  color: #ffffff;
+  background: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    background-color var(--speed) ease,
+    border-color var(--speed) ease;
+}
+
+button:hover,
+a[href="/message/new"]:hover {
+  color: #ffffff;
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
 form > button {
   justify-self: start;
 }
 
-/*Errors and login messages*/
-ul[role="alert"],
-p[role="alert"] {
-  margin: 0 0 1.5rem;
-  padding: 0.75rem 1rem;
-  list-style: none;
-  font-weight: 600;
-  color: var(--danger-dark);
-  background: var(--danger-highlight);
-  border: 1px solid var(--danger);
-  border-left-width: 4px;
-  border-radius: var(--radius);
+/* Admin delete: small, outlined in red, never confused with the main action */
+article button {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--danger);
+  background: transparent;
+  border-color: var(--danger);
 }
 
-ul[role="alert"] li + li {
-  margin-top: 0.25rem;
+article button:hover {
+  color: var(--danger-dark);
+  background: var(--danger-highlight);
+  border-color: var(--danger-dark);
+}
+
+article button:focus-visible {
+  outline-color: var(--danger);
 }
 
 /*Footer*/
@@ -302,6 +313,7 @@ footer {
   }
 }
 
+/*Reduced motion*/
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
