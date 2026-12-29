@@ -69,7 +69,7 @@ app.use("/message", messageRouter);
  * -------------- ERROR HANDLERS ----------------
  */
 app.use((req, res) => {
-  res.status(404).send("Page not founds");
+  res.status(404).send("Page not found");
 });
 app.use((error, req, res, next) => {
   console.error(error);
@@ -79,13 +79,13 @@ app.use((error, req, res, next) => {
       ? "Something went wrong. Please try again later."
       : error.message;
   res.status(status).send(message);
+});
 
-  /**
-   * -------------- SERVER ----------------
-   */
+/**
+ * -------------- SERVER ----------------
+ */
 
-  // Server listens on http://localhost:3000
-  app.listen(PORT, () => {
-    console.log(`Server started at port ${PORT}`);
-  });
+// Server listens on http://localhost:3000
+app.listen(PORT, () => {
+  console.log(`Server started at port ${PORT}`);
 });
