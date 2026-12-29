@@ -35,7 +35,7 @@ const validateUser = [
     .withMessage("Password cannot be blank")
     .isStrongPassword()
     .withMessage(
-      "Password needs at least 8 characters, with an uppercase letter, lowercaser letter, a number and a symbol",
+      "Password needs at least 8 characters, with an uppercase letter, lowercase letter, a number and a symbol",
     ),
   body("confirm_password").custom((value, { req }) => {
     if (value !== req.body.password) {

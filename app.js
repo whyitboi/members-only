@@ -24,6 +24,10 @@ app.set("views", path.join(import.meta.dirname, "views"));
 app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true }));
 
+//setup public assets
+const assetPath = path.join(import.meta.dirname, "public");
+app.use(express.static(assetPath));
+
 /**
  * -------------- SESSION SETUP ----------------
  */
