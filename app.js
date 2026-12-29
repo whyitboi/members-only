@@ -73,3 +73,13 @@ app.use("/message", messageRouter);
 app.listen(PORT, () => {
   console.log(`Server started at port ${PORT}`);
 });
+
+app.use((error, req, res, next) => {
+  console.error(error);
+  const status = error.satusCode || 500;
+  const message =
+    status === 500
+      ? "Something went wrong. Please try again later."
+      : error.message;
+  res.status(status).send(message);
+});

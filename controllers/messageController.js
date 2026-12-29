@@ -1,6 +1,8 @@
 import { validationResult, matchedData, body, param } from "express-validator";
 import * as messageQuery from "../config/db/queries/messages.js";
-const validateMessageId = [param("messageId").isInt().toInt()];
+const validateMessageId = [
+  param("messageId").isInt({ min: 1, max: 214783647 }).toInt(),
+];
 const validateMessage = [
   body("title")
     .trim()
@@ -52,5 +54,6 @@ export const postDeleteMessage = [
 
     const { messageId } = matchedData(req);
     await messageQuery.deleteMessage(messageId);
+    res.redirect("/");
   },
 ];

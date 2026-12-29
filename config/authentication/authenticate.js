@@ -7,5 +7,5 @@ export const requireAuth = (req, res, next) => {
 
 export const requireAdmin = (req, res, next) => {
   if (req.user?.role === "admin") return next();
-  (res.status(403), send("Only admins can delete"));
+  res.status(403).send("Only admins can delete");
 };
