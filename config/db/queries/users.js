@@ -1,7 +1,10 @@
 import { pool } from "../pool.js";
 
 export async function getUserById(id) {
-  const { rows } = await pool.query(`SELECT * FROM users WHERE id = $1`, [id]);
+  const { rows } = await pool.query(
+    `SELECT id, first_name, last_name, email, role FROM users WHERE id = $1`,
+    [id],
+  );
   return rows[0];
 }
 

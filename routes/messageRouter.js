@@ -1,7 +1,16 @@
 import { Router } from "express";
 import * as messageController from "../controllers/messageController.js";
+import * as authenticate from "../config/authentication/authenticate.js";
 
 export const messageRouter = Router();
 
-messageRouter.get("/new", requireAuth, messageController.getAddNewMessage);
-// messageRouter.get("/new", requireAuth, messageController.postAddNewMessage);
+messageRouter.get(
+  "/new",
+  authenticate.requireAuth,
+  messageController.getAddNewMessage,
+);
+messageRouter.get(
+  "/new",
+  authenticate.requireAuth,
+  messageController.postAddNewMessage,
+);

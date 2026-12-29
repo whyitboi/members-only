@@ -6,17 +6,18 @@ const validateMessage = [
     .trim()
     .notEmpty()
     .withMessage("Message title cannot be empty")
-    .isLength({ min: 3, max: 50 }),
+    .isLength({ min: 3, max: 50 })
+    .withMessage("Message title must be 3-50 characters"),
   body("text")
     .trim()
     .notEmpty()
-    .withMessage("Message title cannot be empty")
-    .isLength({ max: 255 }),
+    .withMessage("Message text cannot be empty")
+    .isLength({ max: 255 })
+    .withMessage("Message test must be 0-255 characters"),
 ];
 
-export const getAddNewMessage = async (req, res) => {
+export const getAddNewMessage = (req, res) => {
   const page = req.app.locals.links.find((link) => link.text === "Message");
-
   res.render("new", { title: page.text });
 };
 
@@ -30,16 +31,15 @@ export const postAddNewMessage = [
       return res.status(400).render("new", {
         title: page.text,
         formData: { title: req.body.title, text: req.body.text },
+        errors: errors.array(),
       });
     }
 
     const { title, text } = matchedData(req);
     const userId = req.user?.id;
-    try {
-      await messageQuery.insertMessage({ title, text, userId });
-    } catch (error) {
-      throw error;
-    }
-    res.redirect("/message");
+
+    await messageQuery.insertMessage({ title, text, userId });
+
+    res.redirect("/");
   },
 ];

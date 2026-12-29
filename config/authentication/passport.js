@@ -1,6 +1,6 @@
 import passport from "passport";
 import LocalStrategy from "passport-local";
-import * as userQuery from "./db/queries/users.js";
+import * as userQuery from "../db/queries/users.js";
 import bcrypt from "bcryptjs";
 
 passport.use(

@@ -2,7 +2,7 @@ import { pool } from "../pool.js";
 
 export async function getAllMessages() {
   const { rows } =
-    await pool.query(`SELECT m.*, u.first_name  AS auhtor_first_name, u.last_name AS author_last_name
+    await pool.query(`SELECT m.*, u.first_name  AS author_first_name, u.last_name AS author_last_name
     FROM messages m
     JOIN users u ON m.user_id = u.id
     ORDER BY m.created_at DESC`);
@@ -11,7 +11,7 @@ export async function getAllMessages() {
 
 export async function getAllMessagesByEmail(email) {
   const { rows } = await pool.query(
-    `SELECT m.*, u.first_name  AS auhtor_first_name, u.last_name AS author_last_name
+    `SELECT m.*, u.first_name  AS author_first_name, u.last_name AS author_last_name
     FROM messages m
     JOIN users u ON m.user_id = u.id
     WHERE u.email = $1

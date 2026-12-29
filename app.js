@@ -4,7 +4,7 @@ import pgSession from "connect-pg-simple";
 import { indexRouter } from "./routes/indexRouter.js";
 import { userRouter } from "./routes/userRouter.js";
 import { messageRouter } from "./routes/messageRouter.js";
-import "./config/passport.js";
+import "./config/authentication/passport.js";
 import { pool } from "./config/db/pool.js";
 import path from "node:path";
 import passport from "passport";

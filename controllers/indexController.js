@@ -1,11 +1,6 @@
 import passport from "passport";
 import * as messageQuery from "../config/db/queries/messages.js";
 
-export const requireAuth = (req, res, next) => {
-  if (req.isAuthnticated()) return next();
-  res.redirect("/login");
-};
-
 export const getHome = async (req, res) => {
   const page = req.app.locals.links.find((link) => link.href === "/");
   const messages = await messageQuery.getAllMessages();
@@ -35,7 +30,7 @@ export const postLogin = [
   }),
 ];
 
-export const getLogout = (req, res) => {
+export const getLogout = (req, res, next) => {
   req.logout((error) => {
     if (error) return next(error);
     res.redirect("/");

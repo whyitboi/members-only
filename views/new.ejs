@@ -6,10 +6,21 @@
     <title><%= title %></title>
   </head>
   <body>
-    <form method="post" action="/messages">
-      <label>Title: <input type="text" name="title" id="title" /></label>
+    <%- include("partials/errors") %>
+    <form method="post" action="/message/new">
+      <label
+        >Title:
+        <input
+          type="text"
+          name="title"
+          id="title"
+          value="<%= locals.formData?.title ?? ''  %>"
+      /></label>
       <br /><br />
-      <label><textarea></textarea></label>
+      <label>
+        <textarea name="text" id="text"></textarea
+        ><%= locals.formData?.text ?? '' %></label
+      >
       <br /><br />
       <button type="submit">Submit</button>
     </form>
