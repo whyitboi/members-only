@@ -21,3 +21,7 @@ export async function insertUser({ first_name, last_name, email }, password) {
     [first_name, last_name, email, password],
   );
 }
+
+export async function updateUserRole(id, role) {
+  await pool.query(`UPDATE users SET role = $1 WHERE id = $2`, [role, id]);
+}

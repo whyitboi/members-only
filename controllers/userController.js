@@ -1,5 +1,5 @@
 import { validationResult, matchedData, body } from "express-validator";
-import { genPassword } from "../lib/passwordUtils.js";
+import { genPassword } from "../config/authentication/passwordUtils.js";
 import * as userQuery from "../config/db/queries/users.js";
 
 const validateUser = [
@@ -89,3 +89,19 @@ export const postSignUp = [
     res.redirect("/login");
   },
 ];
+
+export const getAddAdmin = (req, res) => {
+  res.render("role", { title: "Admin" });
+};
+
+export const postAdmin = async (req, res) => {
+  req.body.secret_passcode;
+  if (req.body.secret_passcode !== process.env.ADMIN) {
+    return res.render("role", { title: "Admin", errors: "Nope" });
+  }
+
+  await userQuery.updateUserRole(req.locals.user.id, "admin");
+  res.render("/");
+};
+
+//can these be resused for member as well, if I can pass some text from whatever is clicked?
