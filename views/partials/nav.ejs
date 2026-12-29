@@ -1,7 +1,7 @@
 <nav>
   <ul>
     <% locals.links.forEach((link)=>{ %>
-    <% if(!locals.user || link.href === "/"){ %>
+    <% if(!locals.user || link.href === "/" || link.href === '/message/new'){ %>
     <li>
       <a href="<%= link.href%>"><%= link.text %></a>
     </li>

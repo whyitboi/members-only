@@ -247,7 +247,7 @@ textarea:focus-visible {
 /*Buttons*/
 /* Submit buttons, and the "Create new message" link on the home page */
 button,
-a[href="/message/new"] {
+main a[href="/message/new"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -268,7 +268,7 @@ a[href="/message/new"] {
 }
 
 button:hover,
-a[href="/message/new"]:hover {
+main a[href="/message/new"]:hover {
   color: #ffffff;
   background: var(--accent-dark);
   border-color: var(--accent-dark);
