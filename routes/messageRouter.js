@@ -9,7 +9,7 @@ messageRouter.get(
   authenticate.requireAuth,
   messageController.getAddNewMessage,
 );
-messageRouter.get(
+messageRouter.post(
   "/new",
   authenticate.requireAuth,
   messageController.postAddNewMessage,

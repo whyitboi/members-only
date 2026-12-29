@@ -18,12 +18,18 @@
     <p>
       <a href="/logout">logout</a>
     </p>
+    <%  } else { %>
+    <p>
+      Please <a href="/user/sign-up">Sign up</a> or
+      <a href="/login">Login</a> if you have ann account
+    </p>
+    <%  } %>
     <% messages.forEach((message)=>{ %>
     <article>
       <h2><%= message.title %></h2>
       <p><%= message.text %></p>
 
-      <% if(isMember){ %>
+      <% if( locals.user || isMember){ %>
       <p>
         By
         <%= message.author_first_name %>
@@ -44,12 +50,5 @@
       <%} %>
     </article>
     <%})%>
-
-    <%  } else { %>
-    <p>
-      Please <a href="/user/sign-up">Sign up</a> or
-      <a href="/login">Login</a> if you have ann account
-    </p>
-    <%  } %>
   </body>
 </html>

@@ -13,7 +13,7 @@ const validateMessage = [
     .notEmpty()
     .withMessage("Message text cannot be empty")
     .isLength({ max: 255 })
-    .withMessage("Message test must be 0-255 characters"),
+    .withMessage("Message text must be 0-255 characters"),
 ];
 
 export const getAddNewMessage = (req, res) => {
