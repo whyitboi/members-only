@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%= title%></title>
+    <title>Become <%= title%></title>
   </head>
   <body>
     <%- include('partials/errors') %>
     <h1>
       Become
-      <%= title%>
+      <%= role === "admin" ? 'Admin' : 'Member' %>
     </h1>
 
     <%-include('partials/role-form')  %>

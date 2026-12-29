@@ -96,28 +96,28 @@ export const postSignUp = [
 export const getUpdateRole = [
   validateRole,
   (req, res) => {
-    if (!validationResult(req).isEmpty()) throw new Error("Page not found");
+    if (!validationResult(req).isEmpty())
+      return res.status(404).send("Page not found");
     const { role } = matchedData(req);
-    res.render("role", { title: `Become ${role}`, role });
+    res.render("role", { title: role, role });
   },
 ];
 
 export const postUpdateRole = [
   validateRole,
   async (req, res) => {
-    if (!validationResult(req).isEmpty()) throw new Error("Page not found");
+    if (!validationResult(req).isEmpty())
+      return res.status(404).send("Page not found");
     const { role } = matchedData(req);
 
     if (req.body.secret_passcode !== ROLES[role]) {
       return res.status(403).render("role", {
-        title: `Become ${role}`,
+        title: role,
         role,
         errors: [{ msg: "Incorrect passcode" }],
       });
     }
     await userQuery.updateUserRole(req.user.id, role);
-    res.render("/");
+    res.redirect("/");
   },
 ];
-
-//can these be resused for member as well, if I can pass some text from whatever is clicked?
