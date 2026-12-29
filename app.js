@@ -66,20 +66,26 @@ app.use("/user", userRouter);
 app.use("/message", messageRouter);
 
 /**
- * -------------- SERVER ----------------
+ * -------------- ERROR HANDLERS ----------------
  */
-
-// Server listens on http://localhost:3000
-app.listen(PORT, () => {
-  console.log(`Server started at port ${PORT}`);
+app.use((req, res) => {
+  res.status(404).send("Page not founds");
 });
-
 app.use((error, req, res, next) => {
   console.error(error);
-  const status = error.satusCode || 500;
+  const status = error.statusCode || 500;
   const message =
     status === 500
       ? "Something went wrong. Please try again later."
       : error.message;
   res.status(status).send(message);
+
+  /**
+   * -------------- SERVER ----------------
+   */
+
+  // Server listens on http://localhost:3000
+  app.listen(PORT, () => {
+    console.log(`Server started at port ${PORT}`);
+  });
 });

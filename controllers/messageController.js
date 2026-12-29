@@ -1,7 +1,7 @@
 import { validationResult, matchedData, body, param } from "express-validator";
 import * as messageQuery from "../config/db/queries/messages.js";
 const validateMessageId = [
-  param("messageId").isInt({ min: 1, max: 214783647 }).toInt(),
+  param("messageId").isInt({ min: 1, max: 2147483647 }).toInt(),
 ];
 const validateMessage = [
   body("title")
