@@ -19,5 +19,3 @@ userRouter.post(
   authenticate.requireAuth,
   userController.postUpdateRole,
 );
-
-//mypasswordisLiberty%1
