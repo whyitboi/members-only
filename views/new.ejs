@@ -1,5 +1,6 @@
 <%- include('partials/header') %>
 <main>
+  <h1><%= title %></h1>
   <%- include("partials/errors") %>
   <form method="post" action="/message/new">
     <label
@@ -11,7 +12,8 @@
         value="<%= locals.formData?.title ?? ''  %>"
     /></label>
     <br /><br />
-    <label>
+    <label
+      >Message
       <textarea name="text" id="text">
 <%= locals.formData?.text ?? '' %></textarea>
     </label>

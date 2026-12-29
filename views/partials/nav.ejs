@@ -2,7 +2,12 @@
   <% if(locals.user){ %>
   <a href="/logout"> Logout</a>
   <%}else{ %>
-  <a href="/login"> Login</a>
-  <a href="/user/sign-up"> Sign-up</a>
+  <ul>
+    <% locals.links.forEach((link)=>{ %>
+    <li>
+      <a href="<%= link.href%>"><%= link.text %></a>
+    </li>
+    <% }) %>
+  </ul>
   <% } %>
 </nav>
