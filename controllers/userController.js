@@ -99,7 +99,7 @@ export const getUpdateRole = [
     if (!validationResult(req).isEmpty())
       return res.status(404).send("Page not found");
     const { role } = matchedData(req);
-    res.render("role", { title: role, role });
+    res.render("role", { title: `Become ${role}`, role });
   },
 ];
 
@@ -112,7 +112,7 @@ export const postUpdateRole = [
     const passcode = ROLES[role];
     if (!passcode || req.body.secret_passcode !== passcode) {
       return res.status(403).render("role", {
-        title: role,
+        title: `Become ${role}`,
         role,
         errors: [{ msg: "Incorrect passcode" }],
       });
