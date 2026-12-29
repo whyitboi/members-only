@@ -7,8 +7,8 @@ userRouter.get("/sign-up", userController.getSignUp);
 
 userRouter.post("/sign-up", userController.postSignUp);
 
-userRouter.get("/user/role", userController.getAddAdmin);
+userRouter.get("/role/:role", userController.getUpdateRole);
 
-userRouter.post("/user/role", userController.postAddAdmin);
+userRouter.post("/role/:role", userController.postUpdateRole);
 
 //mypasswordisLiberty%1

@@ -1,7 +1,10 @@
-import { validationResult, matchedData, body } from "express-validator";
+import { validationResult, matchedData, body, param } from "express-validator";
 import { genPassword } from "../config/authentication/passwordUtils.js";
 import * as userQuery from "../config/db/queries/users.js";
 
+const ROLES = { member: process.env.MEMBER, admin: process.env.ADMIN };
+
+const validateRole = [param("role").isIn(["member", "admin"])];
 const validateUser = [
   body("first_name")
     .trim()
@@ -90,18 +93,31 @@ export const postSignUp = [
   },
 ];
 
-export const getAddAdmin = (req, res) => {
-  res.render("role", { title: "Admin" });
-};
+export const getUpdateRole = [
+  validateRole,
+  (req, res) => {
+    if (!validationResult(req).isEmpty()) throw new Error("Page not found");
+    const { role } = matchedData(req);
+    res.render("role", { title: `Become ${role}`, role });
+  },
+];
 
-export const postAddAdmin = async (req, res) => {
-  req.body.secret_passcode;
-  if (req.body.secret_passcode !== process.env.ADMIN) {
-    return res.render("role", { title: "Admin", errors: "Nope" });
-  }
+export const postUpdateRole = [
+  validateRole,
+  async (req, res) => {
+    if (!validationResult(req).isEmpty()) throw new Error("Page not found");
+    const { role } = matchedData(req);
 
-  await userQuery.updateUserRole(req.locals.user.id, "admin");
-  res.render("/");
-};
+    if (req.body.secret_passcode !== ROLES[role]) {
+      return res.status(403).render("role", {
+        title: `Become ${role}`,
+        role,
+        errors: [{ msg: "Incorrect passcode" }],
+      });
+    }
+    await userQuery.updateUserRole(req.user.id, role);
+    res.render("/");
+  },
+];
 
 //can these be resused for member as well, if I can pass some text from whatever is clicked?

@@ -21,7 +21,7 @@
     <%  } else { %>
     <p>
       Please <a href="/user/sign-up">Sign up</a> or
-      <a href="/login">Login</a> if you have ann account
+      <a href="/login">Login</a> if you have an account
     </p>
     <%  } %>
     <% messages.forEach((message)=>{ %>
@@ -29,7 +29,7 @@
       <h2><%= message.title %></h2>
       <p><%= message.text %></p>
 
-      <% if( locals.user || isMember){ %>
+      <% if(isMember){ %>
       <p>
         By
         <%= message.author_first_name %>

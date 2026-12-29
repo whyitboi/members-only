@@ -1,7 +1,8 @@
-<form method="POST" action="/user/role-form">
+<form method="POST" action="/user/role-form/<%= role%>">
   Join the club, enter the secret passcode to become a member
   <label
-    >Secret Passcode:
+    >Secret Passcode to become
+    <%= role === "admin" ? 'an Admin' : 'a Member' %>:
     <input type="password" name="secret_passcode" id="secret_passcode"
   /></label>
 
