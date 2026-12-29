@@ -1,6 +1,6 @@
 import { validationResult, matchedData, body, param } from "express-validator";
 import * as messageQuery from "../config/db/queries/messages.js";
-
+const validateMessageId = [param("messageId").isInt().toInt()];
 const validateMessage = [
   body("title")
     .trim()
@@ -41,5 +41,16 @@ export const postAddNewMessage = [
     await messageQuery.insertMessage({ title, text, userId });
 
     res.redirect("/");
+  },
+];
+
+export const postDeleteMessage = [
+  validateMessageId,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) return res.status(400).send("Something went wrong");
+
+    const { messageId } = matchedData(req);
+    await messageQuery.deleteMessage(messageId);
   },
 ];

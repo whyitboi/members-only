@@ -14,3 +14,9 @@ messageRouter.post(
   authenticate.requireAuth,
   messageController.postAddNewMessage,
 );
+messageRouter.post(
+  "/:messageId/delete",
+  authenticate.requireAuth,
+  authenticate.requireAdmin,
+  messageController.postDeleteMessage,
+);
