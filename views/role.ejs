@@ -6,6 +6,7 @@
     <title>Become <%= title%></title>
   </head>
   <body>
+    <main>
     <%- include('partials/errors') %>
     <h1>
       Become
@@ -13,5 +14,6 @@
     </h1>
 
     <%-include('partials/role-form')  %>
-  </body>
-</html>
+  </main>
+ <%- include('partials/footer') %>
+

@@ -1,0 +1,8 @@
+<nav>
+  <% if(locals.user){ %>
+  <a href="/logout"> Logout</a>
+  <%}else{ %>
+  <a href="/login"> Login</a>
+  <a href="/user/sign-up"> Sign-up</a>
+  <% } %>
+</nav>

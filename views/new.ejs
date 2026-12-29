@@ -1,28 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%= title %></title>
-  </head>
-  <body>
-    <%- include("partials/errors") %>
-    <form method="post" action="/message/new">
-      <label
-        >Title:
-        <input
-          type="text"
-          name="title"
-          id="title"
-          value="<%= locals.formData?.title ?? ''  %>"
-      /></label>
-      <br /><br />
-      <label>
-        <textarea name="text" id="text">
+<%- include('partials/header') %>
+<main>
+  <%- include("partials/errors") %>
+  <form method="post" action="/message/new">
+    <label
+      >Title:
+      <input
+        type="text"
+        name="title"
+        id="title"
+        value="<%= locals.formData?.title ?? ''  %>"
+    /></label>
+    <br /><br />
+    <label>
+      <textarea name="text" id="text">
 <%= locals.formData?.text ?? '' %></textarea>
-      </label>
-      <br /><br />
-      <button type="submit">Submit</button>
-    </form>
-  </body>
-</html>
+    </label>
+    <br /><br />
+    <button type="submit">Submit</button>
+  </form>
+</main>
+
+<%- include('partials/footer') %>
