@@ -1,10 +1,7 @@
 <nav>
-  <% if(locals.user){ %>
-  <a href="/logout"> Logout</a>
-  <%}else{ %>
   <ul>
     <% locals.links.forEach((link)=>{ %>
-    <% if(!locals.user || link.href = "/"){ %>
+    <% if(!locals.user || link.href === "/"){ %>
     <li>
       <a href="<%= link.href%>"><%= link.text %></a>
     </li>
@@ -16,5 +13,4 @@
     </li>
     <% } %>
   </ul>
-  <% } %>
 </nav>
