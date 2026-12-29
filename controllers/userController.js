@@ -94,7 +94,7 @@ export const getAddAdmin = (req, res) => {
   res.render("role", { title: "Admin" });
 };
 
-export const postAdmin = async (req, res) => {
+export const postAddAdmin = async (req, res) => {
   req.body.secret_passcode;
   if (req.body.secret_passcode !== process.env.ADMIN) {
     return res.render("role", { title: "Admin", errors: "Nope" });
