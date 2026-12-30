@@ -10,12 +10,14 @@ const validateUser = [
     .trim()
     .notEmpty()
     .withMessage("First name cannot be blank")
+    .bail()
     .isLength({ min: 2, max: 100 })
     .withMessage("First name must be 2-100 characters"),
   body("last_name")
     .trim()
     .notEmpty()
     .withMessage("Last name cannot be blank")
+    .bail()
     .isLength({ min: 2, max: 100 })
     .withMessage("Last name must be 2-100 characters"),
   body("email")
